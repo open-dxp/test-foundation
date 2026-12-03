@@ -2,6 +2,7 @@
 
 ## 1.2.17
 - [BUGFIX] Test containers keep extensions and compiler passes from `build()` in a project kernel
+- [BUGFIX] `analyse` accepts custom YAML tags such as `!tagged_iterator` in `config/`
 
 ## 1.2.16
 - [ENHANCEMENT] The bundle test app has a front controller, so a web server can serve it with the test kernel
