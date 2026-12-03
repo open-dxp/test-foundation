@@ -180,7 +180,7 @@ final class AnalyseCommand extends Command
         $environment = $application->consoleEnvironment();
         $exitCodes = [
             $runner->run($application->consoleCommand('lint:container'), $environment),
-            $runner->run($application->consoleCommand('lint:yaml', 'config'), $environment),
+            $runner->run($application->consoleCommand('lint:yaml', 'config', '--parse-tags'), $environment),
         ];
 
         // A bundle cannot know where it will run, so only a project lints its templates where it is deployed.

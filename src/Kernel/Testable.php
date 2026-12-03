@@ -112,6 +112,8 @@ trait Testable
 
     protected function build(ContainerBuilder $container): void
     {
+        parent::build($container);
+
         $container->addCompilerPass(new DisableCsrfProtection());
         $container->addCompilerPass(new UseFoundationControllerWithoutApplication());
 
