@@ -4,7 +4,7 @@
     "license": "GPL-3.0-or-later",
     "description": "Everything a bundle or a project needs to have tests against OpenDXP.",
     "require": {
-        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
         "dama/doctrine-test-bundle": "^8.6",
         "mtdowling/jmespath.php": "^2.8",
         "open-dxp/opendxp": "^1.5",

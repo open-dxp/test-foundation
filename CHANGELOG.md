@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.18
+- [ENHANCEMENT] Support PHP 8.6
+
 ## 1.2.17
 - [BUGFIX] Test containers keep extensions and compiler passes from `build()` in a project kernel
 - [BUGFIX] `analyse` accepts custom YAML tags such as `!tagged_iterator` in `config/`

@@ -698,7 +698,7 @@ when the foundation changes its own API.
 
 | Test foundation | OpenDXP | PHP           | Pest                              |
 |-----------------|---------|---------------|-----------------------------------|
-| 1.x             | 1.5+    | 8.3, 8.4, 8.5 | 4 on PHP 8.3, 5 on PHP 8.4 and up |
+| 1.x             | 1.5+    | 8.3 to 8.6    | 4 on PHP 8.3, 5 on PHP 8.4 and up |
 
 Composer picks the Pest version that fits the PHP version and the other dependencies of the
 package. A package whose development dependencies do not allow Pest 5 stays on Pest 4. A test
