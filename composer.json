@@ -21,6 +21,7 @@
         "symfony/framework-bundle": "^7.4",
         "symfony/http-foundation": "^7.4",
         "symfony/http-kernel": "^7.4",
+        "symfony/mime": "^7.4",
         "symfony/process": "^7.4 || ^8.1",
         "symfony/runtime": "^7.4",
         "zenstruck/browser": "^1.12",
