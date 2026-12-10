@@ -21,6 +21,10 @@ services:
         autowire: true
         autoconfigure: true
 
+    OpenDxp\TestFoundation\SymlinkAwareAssetLocator:
+        decorates: Playwright\Symfony\Asset\FilesystemProxy
+        arguments: ['%kernel.project_dir%/public']
+
 opendxp:
     security:
         password:
