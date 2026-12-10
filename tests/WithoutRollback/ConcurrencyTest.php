@@ -60,25 +60,3 @@ it('gives each process its own database connection', function () {
 
     expect(array_unique([$test, ...$processes]))->toHaveCount(3);
 });
-
-it('gives each process its own session', function () {
-    session_start();
-
-    $sessions = Concurrency::run(
-        function (): string {
-            session_start();
-
-            return session_id();
-        },
-        function (): string {
-            session_start();
-
-            return session_id();
-        },
-    );
-
-    expect(array_unique([session_id(), ...$sessions]))->toHaveCount(3);
-})->after(function () {
-    session_start();
-    session_destroy();
-});

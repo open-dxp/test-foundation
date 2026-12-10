@@ -7,8 +7,10 @@ doctrine:
                 use_savepoints: true
 
 framework:
+    session:
+        storage_factory_id: session.storage.factory.mock_file
+
     messenger:
-        # A test that commits would leave its messages in the database, and every later run would work them off.
         transports:
             opendxp_core: 'in-memory://'
             opendxp_maintenance: 'in-memory://'
@@ -34,7 +36,6 @@ opendxp:
 
     email:
         debug:
-            # Tests run in debug mode, where OpenDXP sends every mail to this address instead of its recipients.
             email_addresses: 'debug@test-foundation.test'
 
     config_location:
