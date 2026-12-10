@@ -9,7 +9,6 @@ use DAMA\DoctrineTestBundle\Doctrine\DBAL\StaticDriver;
 use LogicException;
 use OpenDxp\Cache\RuntimeCache;
 use OpenDxp\Db;
-use RuntimeException;
 use Spatie\Fork\Fork;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\HttpKernel\RebootableInterface;
@@ -29,9 +28,6 @@ final class Concurrency
             throw new LogicException('Concurrency::run() needs a test that extends WithoutRollbackTestCase.');
         }
 
-        // PHP locks the session file of the test until the session closes.
-        session_write_close();
-
         $results = Fork::new()
             ->before(
                 child: self::startRequest(...),
@@ -48,7 +44,6 @@ final class Concurrency
 
     private static function startRequest(): void
     {
-        session_id(session_create_id() ?: throw new RuntimeException('PHP cannot create a session id.'));
         RuntimeCache::clear();
 
         $kernel = Container::get(KernelInterface::class);
