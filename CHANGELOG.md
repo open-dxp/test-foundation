@@ -2,6 +2,7 @@
 
 ## 1.2.19
 - [CHORE] Allow Pest 5 up to 5.3. Pest 5.4 requires `symfony/process` 8.2, which does not run with Symfony 7.4
+- [BUGFIX] Bundle assets in the test app are symlinked, so asset changes show without a rebuild
 
 ## 1.2.18
 - [ENHANCEMENT] Support PHP 8.6
