@@ -91,7 +91,7 @@ final class InstallCommand extends Command
             ));
         }
 
-        $runner->mustRun($application->consoleCommand('assets:install', 'public', '-q'), $environment);
+        $runner->mustRun($application->consoleCommand('assets:install', 'public', '--symlink', '--relative', '-q'), $environment);
 
         $classDefinitions = Path::join($application->directory, 'var/classes');
         $hasClasses = $filesystem->exists($classDefinitions) && Finder::create()->files()->in($classDefinitions)->depth(0)->name('definition_*.php')->hasResults();
