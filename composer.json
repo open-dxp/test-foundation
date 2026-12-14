@@ -24,7 +24,7 @@
         "symfony/mime": "^7.4",
         "symfony/process": "^7.4 || ^8.1",
         "symfony/runtime": "^7.4",
-        "zenstruck/browser": "^1.12",
+        "zenstruck/browser": "^1.13",
         "zenstruck/foundry": "^2.13"
     },
     "require-dev": {

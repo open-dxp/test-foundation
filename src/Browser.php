@@ -9,6 +9,8 @@ use OpenDxp\Security\User\User as SecurityUser;
 use Closure;
 use LogicException;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser as Client;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
 use Zenstruck\Browser\KernelBrowser;
 use Zenstruck\Browser\PlaywrightBrowser;
 
@@ -25,12 +27,12 @@ final class Browser
 
     public static function actingAs(User $user): KernelBrowser
     {
-        return self::start()->actingAs(new SecurityUser($user), Admin::FIREWALL);
+        return self::start()->use(fn (SessionInterface $session) => self::setAdminToken($session, $user));
     }
 
     public static function playwrightActingAs(User $user): PlaywrightBrowser
     {
-        return self::playwright()->actingAs(new SecurityUser($user), Admin::FIREWALL);
+        return self::playwright()->use(fn (SessionInterface $session) => self::setAdminToken($session, $user));
     }
 
     /**
@@ -63,5 +65,15 @@ final class Browser
         self::$client ??= Container::testClient();
 
         return new KernelBrowser(self::$client);
+    }
+
+    private static function setAdminToken(SessionInterface $session, User $user): void
+    {
+        $securityUser = new SecurityUser($user);
+        $token = new PostAuthenticationToken($securityUser, Admin::FIREWALL, $securityUser->getRoles());
+
+        // A backend login migrates the session, so a second user never takes over the session of the first.
+        $session->migrate(true);
+        $session->set('_security_' . Admin::FIREWALL, serialize($token));
     }
 }
