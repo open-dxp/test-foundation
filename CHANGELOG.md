@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.21
+- [BUGFIX] `Browser::actingAs()` and `Browser::playwrightActingAs()` log the user in like a backend login. Preview and edit mode see the user
+
 ## 1.2.20
 - [BUGFIX] Playwright tests load the assets of the bundles again. The browser did not get them since the assets are symlinked
 - [BUGFIX] Tests use the mock session storage of Symfony instead of native PHP sessions
