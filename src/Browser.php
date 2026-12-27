@@ -9,6 +9,7 @@ use OpenDxp\Security\User\User as SecurityUser;
 use Closure;
 use LogicException;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser as Client;
+use Symfony\Component\BrowserKit\CookieJar;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken;
 use Zenstruck\Browser\KernelBrowser;
@@ -27,12 +28,16 @@ final class Browser
 
     public static function actingAs(User $user): KernelBrowser
     {
-        return self::start()->use(fn (SessionInterface $session) => self::setAdminToken($session, $user));
+        return self::start()->use(
+            fn (SessionInterface $session, CookieJar $cookies) => self::setAdminToken($session, $cookies, $user),
+        );
     }
 
     public static function playwrightActingAs(User $user): PlaywrightBrowser
     {
-        return self::playwright()->use(fn (SessionInterface $session) => self::setAdminToken($session, $user));
+        return self::playwright()->use(
+            fn (SessionInterface $session, CookieJar $cookies) => self::setAdminToken($session, $cookies, $user),
+        );
     }
 
     /**
@@ -67,7 +72,7 @@ final class Browser
         return new KernelBrowser(self::$client);
     }
 
-    private static function setAdminToken(SessionInterface $session, User $user): void
+    private static function setAdminToken(SessionInterface $session, CookieJar $cookies, User $user): void
     {
         $securityUser = new SecurityUser($user);
         $token = new PostAuthenticationToken($securityUser, Admin::FIREWALL, $securityUser->getRoles());
@@ -75,5 +80,12 @@ final class Browser
         // A backend login migrates the session, so a second user never takes over the session of the first.
         $session->migrate(true);
         $session->set('_security_' . Admin::FIREWALL, serialize($token));
+
+        // The cookie of the application has a domain, so it would win over the cookie of the new session.
+        foreach ($cookies->all() as $cookie) {
+            if ($cookie->getName() === $session->getName()) {
+                $cookies->expire($cookie->getName(), $cookie->getPath(), $cookie->getDomain());
+            }
+        }
     }
 }

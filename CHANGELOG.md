@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.22
+- [BUGFIX] `Browser::actingAs()` logs the user in when the application has already started a session
+
 ## 1.2.21
 - [BUGFIX] `Browser::actingAs()` and `Browser::playwrightActingAs()` log the user in like a backend login. Preview and edit mode see the user
 

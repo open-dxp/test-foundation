@@ -36,3 +36,11 @@ it('gives a second user it acts as a session of their own', function () {
 
     expect($sessionIds[1])->not->toBe($sessionIds[0]);
 });
+
+it('logs a user in after the application has started a session', function () {
+    Browser::visit('/admin')->assertSee('Forgot your password?');
+
+    Browser::actingAs(UserFactory::new()->admin()->create())
+        ->visit('/admin')
+        ->assertNotSee('Forgot your password?');
+});
